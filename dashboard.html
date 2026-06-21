@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FORGE FITNESS — Member Dashboard. Manage your classes, bookings, profile, and membership.">
+  <title>FORGE FITNESS — Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">🔥</span>
+        FORGE
+      </a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard" style="color:var(--accent-orange);">Dashboard</a>
+        <span id="dash-user-name" style="color:var(--text-secondary);font-size:0.9rem;"></span>
+        <button class="btn btn-outline nav-cta" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="/">Home</a>
+    <a href="/dashboard" style="color:var(--accent-orange);">Dashboard</a>
+    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="logout()">Logout</button>
+  </div>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <main class="dashboard" id="dashboard-main">
+    <div class="container">
+      <!-- Dashboard Header -->
+      <div class="dash-header">
+        <div>
+          <h1 class="dash-greeting">Welcome back, <span id="dash-name" class="gradient-text">Member</span></h1>
+          <p class="dash-subtitle">Manage your fitness journey from your personal dashboard.</p>
+        </div>
+        <div class="dash-membership-badge" id="dash-membership-badge">
+          <span class="badge-label">Current Plan</span>
+          <span class="badge-plan" id="dash-plan-name">BASIC</span>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="dash-tabs">
+        <button class="dash-tab active" data-tab="overview" onclick="switchDashTab('overview')">📊 Overview</button>
+        <button class="dash-tab" data-tab="bookings" onclick="switchDashTab('bookings')">📅 My Bookings</button>
+        <button class="dash-tab" data-tab="browse" onclick="switchDashTab('browse')">🔍 Book a Class</button>
+        <button class="dash-tab" data-tab="profile" onclick="switchDashTab('profile')">👤 Profile</button>
+        <button class="dash-tab" data-tab="membership" onclick="switchDashTab('membership')">⭐ Membership</button>
+      </div>
+
+      <!-- Tab Panels -->
+
+      <!-- OVERVIEW -->
+      <div class="dash-panel active" id="panel-overview">
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(255,77,0,0.15);color:var(--accent-orange);">📅</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-total-bookings">0</div>
+              <div class="stat-card-label">Active Bookings</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(0,212,255,0.15);color:var(--accent-cyan);">🏋️</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-classes-available">0</div>
+              <div class="stat-card-label">Classes Available</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(255,180,0,0.15);color:#ffb400;">⭐</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-membership">Basic</div>
+              <div class="stat-card-label">Membership Tier</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(0,255,136,0.15);color:#00ff88;">📆</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-member-since">—</div>
+              <div class="stat-card-label">Member Since</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-section" style="margin-bottom: 40px;">
+          <div class="glass-card" style="padding: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <div>
+              <h3 style="margin-bottom: 8px;">Fitness Assessment</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Calculate your Body Mass Index (BMI) and track your fitness goals.</p>
+            </div>
+            <button class="btn btn-outline" onclick="openModal('bmi')">Calculate BMI</button>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(255,77,0,0.15);color:var(--accent-orange);">📅</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-total-bookings">0</div>
+              <div class="stat-card-label">Active Bookings</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(0,212,255,0.15);color:var(--accent-cyan);">🏋️</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-classes-available">0</div>
+              <div class="stat-card-label">Classes Available</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(255,180,0,0.15);color:#ffb400;">⭐</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-membership">Basic</div>
+              <div class="stat-card-label">Membership Tier</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-card-icon" style="background:rgba(0,255,136,0.15);color:#00ff88;">📆</div>
+            <div class="stat-card-info">
+              <div class="stat-card-number" id="stat-member-since">—</div>
+              <div class="stat-card-label">Member Since</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <h3>Upcoming Classes</h3>
+          <div id="overview-bookings" class="booking-list">
+            <p class="empty-state">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY BOOKINGS -->
+      <div class="dash-panel" id="panel-bookings">
+        <h3 style="margin-bottom:24px;">Your Booked Classes</h3>
+        <div id="bookings-list" class="booking-list">
+          <p class="empty-state">Loading bookings...</p>
+        </div>
+      </div>
+
+      <!-- BOOK A CLASS -->
+      <div class="dash-panel" id="panel-browse">
+        <h3 style="margin-bottom:24px;">Browse & Book Classes</h3>
+        <div class="classes-filter" style="margin-bottom:24px;">
+          <button class="filter-btn active" data-filter="all" onclick="filterDashClasses('all', this)">All</button>
+          <button class="filter-btn" data-filter="strength" onclick="filterDashClasses('strength', this)">Strength</button>
+          <button class="filter-btn" data-filter="cardio" onclick="filterDashClasses('cardio', this)">Cardio</button>
+          <button class="filter-btn" data-filter="yoga" onclick="filterDashClasses('yoga', this)">Yoga</button>
+          <button class="filter-btn" data-filter="crossfit" onclick="filterDashClasses('crossfit', this)">CrossFit</button>
+          <button class="filter-btn" data-filter="boxing" onclick="filterDashClasses('boxing', this)">Boxing</button>
+        </div>
+        <div id="browse-classes" class="browse-grid">
+          <p class="empty-state">Loading classes...</p>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="dash-panel" id="panel-profile">
+        <h3 style="margin-bottom:24px;">Edit Your Profile</h3>
+        <form id="profile-form" class="profile-form" onsubmit="handleProfileUpdate(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="profile-name" required>
+            </div>
+            <div class="form-group">
+              <label>Email (read-only)</label>
+              <input type="email" id="profile-email" disabled style="opacity:0.5;">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" id="profile-phone" placeholder="Enter phone number">
+            </div>
+            <div class="form-group">
+              <label>Membership</label>
+              <input type="text" id="profile-membership" disabled style="opacity:0.5;">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+      </div>
+
+      <!-- MEMBERSHIP -->
+      <div class="dash-panel" id="panel-membership">
+        <h3 style="margin-bottom:8px;">Manage Your Membership</h3>
+        <p style="color:var(--text-muted);margin-bottom:32px;">Upgrade or change your plan anytime. Changes take effect immediately.</p>
+
+        <div class="membership-grid">
+          <div class="membership-option glass-card" id="plan-basic" onclick="changeMembership('basic')">
+            <div class="plan-check" id="check-basic">✓</div>
+            <h4>Basic</h4>
+            <div class="plan-price-small">$29<span>/mo</span></div>
+            <p>Gym access + 2 classes/week</p>
+          </div>
+          <div class="membership-option glass-card" id="plan-pro" onclick="changeMembership('pro')">
+            <div class="plan-check" id="check-pro">✓</div>
+            <h4>Pro <span class="popular-tag">Popular</span></h4>
+            <div class="plan-price-small">$59<span>/mo</span></div>
+            <p>24/7 access + all classes + sauna</p>
+          </div>
+          <div class="membership-option glass-card" id="plan-elite" onclick="changeMembership('elite')">
+            <div class="plan-check" id="check-elite">✓</div>
+            <h4>Elite</h4>
+            <div class="plan-price-small">$99<span>/mo</span></div>
+            <p>Everything + 8 PT sessions + VIP</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- BMI Modal -->
+  <div class="modal-overlay" id="bmi-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('bmi')">&times;</button>
+      <div class="modal-header">
+        <span class="logo-icon" style="width:48px;height:48px;font-size:1.5rem;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00d4ff,#0088ff);border-radius:12px;">⚖️</span>
+        <h2>BMI Calculator</h2>
+        <p>Enter your height and weight to calculate your BMI.</p>
+      </div>
+      <form id="bmi-form" class="modal-form" onsubmit="calculateBMI(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Height (cm)</label>
+            <input type="number" id="bmi-height" placeholder="175" required step="any">
+          </div>
+          <div class="form-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="bmi-weight" placeholder="70" required step="any">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;background:linear-gradient(135deg,#00d4ff,#0088ff);box-shadow:0 0 30px rgba(0,212,255,0.3);">Calculate</button>
+      </form>
+      <div id="bmi-result" style="display:none; text-align:center; margin-top:24px; padding:20px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); border-radius:12px;">
+        <h3 style="font-family:var(--font-heading); font-size:2.5rem; color:#00d4ff; margin-bottom:4px;" id="bmi-value">22.5</h3>
+        <p style="font-size:1.1rem; font-weight:600;" id="bmi-category">Normal Weight</p>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">A healthy BMI range is between 18.5 and 24.9.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer" style="margin-top: 60px;">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <p>&copy; 2026 FORGE FITNESS. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="/">Back to Home</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Check auth on dashboard load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!getToken()) {
+        window.location.href = '/';
+        return;
+      }
+      initDashboard();
+    });
+  </script>
+</body>
+</html>
